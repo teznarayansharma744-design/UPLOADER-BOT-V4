@@ -1,0 +1,66 @@
+{
+  "name": "URL Uploader Bot",
+  "description": "Private Telegram URL uploader bot.",
+  "keywords": [
+    "telegram",
+    "best",
+    "yt-dlp",
+    "downloader",
+    "open",
+    "source",
+    "ffmpeg",
+    "remote",
+    "uploader"
+  ],
+  "env": {
+    "BOT_TOKEN": {
+      "description": "Your bot token, as a string.",
+      "value": ""
+    },
+    "API_ID": {
+      "description": "Get this value from https://my.telegram.org",
+      "value": ""
+    },
+    "API_HASH": {
+      "description": "Get this value from https://my.telegram.org",
+      "value": ""
+    },
+    "DATABASE_URL": {
+      "description": "Your Mongodb Url from mongodb.com",
+      "value": ""
+    },
+    "OWNER_ID": {
+      "description": "Your Telegram user ID (only this user can use the bot)",
+      "value": ""
+    },
+    "BOT_USERNAME": {
+      "description": "Your Bot Username Without @",
+      "value": ""
+    },
+    "ADMIN": {
+      "description": "List of administrator user IDs",
+      "required": false,
+      "value": ""
+    },
+    "BANNED_USERS": {
+      "description": "Optional list of user IDs blocked from using the bot",
+      "required": false,
+      "value": ""
+    }
+  },
+  "addons": [],
+  "buildpacks": [
+    {
+      "url": "https://github.com/heroku/heroku-buildpack-activestorage-preview"
+    },
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "formation": {
+    "worker": {
+      "quantity": 1,
+      "size": "eco"
+    }
+  }
+}
